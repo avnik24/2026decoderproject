@@ -1,5 +1,8 @@
-
 class Main {
+
+   String msg;
+   String encodedMsg;
+
   public static void main(String[] args) {
     (new Main()).init();
   }
@@ -7,27 +10,55 @@ class Main {
   void printt(Object o){ System.out.print(o);}
 
   void init(){
-    String msg = "Romeo and Juliet";
-    String encoded = "";
-    String decoded = "";
-    
-    char ch;
-
-    for(int x=0; x<=msg.length()-1; x++){
-      ch = msg.charAt(x);
-      int ascii = (int)ch;
-      encoded += ascii + "   ";
-
-      char original = (char)ascii;
-      decoded += original
 
    
+     msg = Input.readFile("Original.txt");
+
+    encodedMsg = encode(msg);
+    Input.writeFile("Encode.txt", encodedMsg);
+
+    String decodedMsg = decode(encodedMsg);
+    Input.writeFile("Decode.txt", decodedMsg);
+
+    
+  }
+
+  
+String encode(String txt){
+    String bld="";
+    int ascii;
+    char ch='\0';
+    for(int x=0; x<=txt.length()-1;x++){
+      ch=txt.charAt(x);
+      ascii=(int)ch;
+        ascii+=2;
+      
+      bld+= (char)ascii;
+    }
+     
+    return bld;
+  }
+
+ 
+    String decode(String txt){
+    String bld="";
+    int ascii;
+    char ch='\0';
+    for(int x=0; x<=txt.length()-1;x++){
+      ch=txt.charAt(x);
+      ascii=(int)ch;
+        ascii-=2;
+      
+      bld+= (char)ascii;
+    }
+  
+    return bld;
     }
 
-    print("Original message:  " + msg);
-    print("ASCII encoded message:  " + encoded);
-    print("ASCII decoded message:  " + decoded);
+  
 
-
+  int randInt(int lower, int upper){
+    int range = upper - lower;
+    return (int)(Math.random()*range+lower);
   }
 }
